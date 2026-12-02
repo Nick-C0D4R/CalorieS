@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Калорії</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="auth" class="card hidden">
+<h1>Калорії</h1>
+<p class="muted">Увійдіть, щоб дані синхронізувались між пристроями.</p>
+<form class="auth" id="af">
+<input type="text" id="email" inputmode="email" autocomplete="email" placeholder="Email" required>
+<input type="password" id="pw" autocomplete="current-password" placeholder="Пароль (від 8 символів)" required>
+<p class="err" id="aerr" role="alert"></p>
+<div class="row">
+<button class="btn" type="submit" id="login">Увійти</button>
+<button class="btn alt" type="button" id="reg">Створити акаунт</button>
+</div>
+</form>
+</section>
+
+<div id="app" class="hidden">
+<div class="top">
+<h1>Калорії</h1>
+<div class="date">
+<button class="ic" id="prev" aria-label="Попередній день">‹</button>
+<input type="date" id="date" aria-label="Дата">
+<button class="ic" id="next" aria-label="Наступний день">›</button>
+</div>
+</div>
+
+<section class="card">
+<div class="ring">
+<svg viewBox="0 0 120 120" aria-hidden="true">
+<circle cx="60" cy="60" r="50" fill="none" stroke="var(--track)" stroke-width="12"/>
+<circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+</svg>
+<div>
+<div class="big" id="total">0</div>
+<div class="muted" id="left"></div>
+<label class="goal muted">Ціль, ккал <input type="number" id="goal" min="500" max="10000" step="50"></label>
+</div>
+</div>
+</section>
+
+<section class="card">
+<form id="f">
+<input type="text" id="name" class="full" placeholder="Що ви з’їли?" required maxlength="80">
+<select id="meal" aria-label="Прийом їжі">
+<option>Сніданок</option><option>Обід</option><option>Вечеря</option><option>Перекус</option>
+</select>
+<input type="number" id="kcal" placeholder="ккал" min="1" max="5000" required>
+<button class="btn full" type="submit">Додати</button>
+</form>
+<p class="err" id="err" role="alert"></p>
+</section>
+
+<section class="card">
+<h2>Записи за день</h2>
+<ul id="list"></ul>
+</section>
+
+<section class="card">
+<h2>Останні 7 днів</h2>
+<div class="week" id="week"></div>
+</section>
+
+<p class="muted"><span id="who"></span> <button class="out" id="logout">Вийти</button></p>
+</div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
